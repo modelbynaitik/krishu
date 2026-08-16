@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KRISHU | Cosmic Hero</title>
+
+<style>
+/* =========================================================
+   KRISHU COSMIC HERO WEBSITE
+   Everything is inside this one file.
+   You can edit it using Notepad.
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at 50% 20%, #18265f 0%, #07091d 38%, #02030b 100%);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ---------- SPACE BACKGROUND ---------- */
+
+.space {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(35,75,255,.25), transparent 25%),
+        radial-gradient(circle at 80% 60%, rgba(255,20,80,.16), transparent 28%),
+        #02030b;
+}
+
+.space::before,
+.space::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white, transparent),
+        radial-gradient(1px 1px at 30% 70%, white, transparent),
+        radial-gradient(2px 2px at 60% 30%, white, transparent),
+        radial-gradient(1px 1px at 80% 80%, white, transparent),
+        radial-gradient(1px 1px at 45% 50%, white, transparent),
+        radial-gradient(2px 2px at 90% 15%, white, transparent),
+        radial-gradient(1px 1px at 15% 90%, white, transparent);
+    background-size: 260px 260px;
+    animation: starsMove 80s linear infinite;
+    opacity: .8;
+}
+
+.space::after {
+    background-size: 420px 420px;
+    animation-duration: 130s;
+    opacity: .45;
+}
+
+@keyframes starsMove {
+    from { transform: translate3d(0,0,0); }
+    to { transform: translate3d(300px,500px,0); }
+}
+
+/* ---------- NAVIGATION ---------- */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(2,3,12,.72);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #fff;
+    text-shadow:
+        0 0 10px #ff1744,
+        0 0 25px #ff1744;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff304f;
+    text-shadow: 0 0 12px #ff304f;
+}
+
+/* ---------- GENERAL ---------- */
+
+section {
+    min-height: 100vh;
+    padding: 110px 7% 80px;
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(2rem, 6vw, 4rem);
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow:
+        0 0 10px #ff1744,
+        0 0 30px rgba(255,23,68,.5);
+}
+
+.section-title span {
+    color: #ff1744;
+}
+
+.glass {
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow:
+        inset 0 0 30px rgba(255,255,255,.02),
+        0 20px 60px rgba(0,0,0,.35);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+}
+
+/* ---------- HERO ---------- */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    perspective: 1000px;
+}
+
+.hero-content {
+    max-width: 950px;
+    transform-style: preserve-3d;
+    animation: heroFloat 6s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+    0%,100% { transform: translateY(0) rotateX(0deg); }
+    50% { transform: translateY(-12px) rotateX(2deg); }
+}
+
+.badge {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 1px solid #ff1744;
+    border-radius: 100px;
+    color: #ff6b81;
+    background: rgba(255,23,68,.08);
+    box-shadow: 0 0 25px rgba(255,23,68,.25);
+    margin-bottom: 25px;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(4rem, 13vw, 10rem);
+    line-height: .85;
+    font-weight: 1000;
+    letter-spacing: -8px;
+    text-transform: uppercase;
+    color: white;
+    text-shadow:
+        5px 5px 0 #b30024,
+        10px 10px 0 #570011,
+        0 0 30px #ff1744;
+}
+
+.hero h1 span {
+    color: #ff1744;
+}
+
+.hero p {
+    margin: 35px auto;
+    max-width: 650px;
+    color: #ccd2ff;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 8px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #ff1744, #97001d);
+    box-shadow: 0 10px 35px rgba(255,23,68,.3);
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 15px 45px rgba(255,23,68,.55);
+}
+
+.btn.blue {
+    background: linear-gradient(135deg, #246bff, #09246f);
+    box-shadow: 0 10px 35px rgba(36,107,255,.3);
+}
+
+/* ---------- INTRO ---------- */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.intro-card {
+    padding: 40px;
+    min-height: 300px;
+    transition: .4s;
+}
+
+.intro-card:hover {
+    transform: translateY(-10px) rotateX(2deg);
+    border-color: rgba(255,23,68,.5);
+}
+
+.intro-card h3 {
+    font-size: 1.7rem;
+    margin-bottom: 20px;
+    color: #ff4565;
+}
+
+.intro-card p {
+    color: #c8ccef;
+    line-height: 1.9;
+}
+
+.power-symbol {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 4rem;
+    background:
+        radial-gradient(circle, #ff3155, #7b0019 60%, #22000a);
+    border: 4px solid #ff6179;
+    box-shadow:
+        0 0 25px #ff1744,
+        inset 0 0 30px #ff1744;
+}
+
+/* ---------- PROFILE ---------- */
+
+.profile-wrapper {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.profile-card {
+    padding: 35px;
+    text-align: center;
+}
+
+.avatar {
+    width: 180px;
+    height: 180px;
+    margin: auto auto 25px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 5rem;
+    background:
+        radial-gradient(circle at 40% 35%, #fff 0 4%, transparent 5%),
+        linear-gradient(145deg, #292d55, #080914);
+    border: 4px solid #ff1744;
+    box-shadow:
+        0 0 25px #ff1744,
+        inset 0 0 40px rgba(36,107,255,.35);
+}
+
+.profile-card h2 {
+    font-size: 2rem;
+}
+
+.profile-card .role {
+    color: #ff4967;
+    margin-top: 8px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.stat {
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 15px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+.stat strong {
+    display: block;
+    color: #ff4967;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.stat span {
+    color: #aaaed0;
+    font-size: .85rem;
+}
+
+/* ---------- SOCIAL ---------- */
+
+.social-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.social {
+    padding: 40px 25px;
+    text-align: center;
+    transition: .35s;
+}
+
+.social:hover {
+    transform: translateY(-12px) rotateY(5deg);
+}
+
+.social-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.social h3 {
+    margin-bottom: 10px;
+}
+
+.social p {
+    color: #aeb4d7;
+    margin-bottom: 20px;
+}
+
+/* ---------- REACTIONS ---------- */
+
+.reactions {
+    max-width: 800px;
+    margin: 50px auto 0;
+    text-align: center;
+    padding: 35px;
+}
+
+.reaction-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.react {
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.06);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: .25s;
+    font-size: 1rem;
+}
+
+.react:hover {
+    background: #ff1744;
+    transform: scale(1.08);
+}
+
+.react.active {
+    background: #ff1744;
+    box-shadow: 0 0 25px rgba(255,23,68,.5);
+}
+
+/* ---------- NEWS / POETRY ---------- */
+
+.content-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.panel {
+    padding: 35px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.panel-header span {
+    font-size: 2rem;
+}
+
+.panel-header h3 {
+    font-size: 1.8rem;
+}
+
+.news-item {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.news-item:last-child {
+    border-bottom: 0;
+}
+
+.news-item small {
+    color: #ff4565;
+}
+
+.news-item h4 {
+    margin: 7px 0;
+}
+
+.news-item p {
+    color: #aeb4d7;
+    line-height: 1.6;
+}
+
+.poem {
+    padding: 25px;
+    border-left: 3px solid #ff1744;
+    background: rgba(255,23,68,.05);
+    line-height: 2;
+    color: #dddfff;
+    font-style: italic;
+}
+
+/* ---------- EXTRA INFO ---------- */
+
+.extra-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.extra-card {
+    padding: 30px;
+    text-align: center;
+}
+
+.extra-card .emoji {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+}
+
+.extra-card p {
+    color: #aeb4d7;
+    line-height: 1.7;
+}
+
+/* ---------- FINALE ---------- */
+
+.finale {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.finale-title {
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    text-align: center;
+    margin-bottom: 70px;
+    text-transform: uppercase;
+}
+
+.battle {
+    width: min(900px, 90vw);
+    height: 420px;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.hero-side {
+    position: absolute;
+    top: 50%;
+    width: 250px;
+    height: 250px;
+    transform-style: preserve-3d;
+    transform: translateY(-50%) rotateY(20deg);
+    animation: heroSpin 5s ease-in-out infinite;
+}
+
+.hero-side.left {
+    left: 0;
+}
+
+.hero-side.right {
+    right: 0;
+    transform: translateY(-50%) rotateY(-20deg);
+    animation-delay: -2.5s;
+}
+
+@keyframes heroSpin {
+    0%,100% {
+        transform: translateY(-50%) rotateY(20deg) rotateX(0deg);
+    }
+    50% {
+        transform: translateY(-50%) rotateY(-20deg) rotateX(8deg);
+    }
+}
+
+.hero-side.right {
+    animation-name: heroSpinRight;
+}
+
+@keyframes heroSpinRight {
+    0%,100% {
+        transform: translateY(-50%) rotateY(-20deg);
+    }
+    50% {
+        transform: translateY(-50%) rotateY(20deg) rotateX(-8deg);
+    }
+}
+
+.hero-body {
+    width: 150px;
+    height: 210px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 45% 45% 25% 25%;
+}
+
+.left .hero-body {
+    background: linear-gradient(135deg,#e21b35,#4b0010);
+    box-shadow: 0 0 50px rgba(255,20,50,.7);
+}
+
+.right .hero-body {
+    background: linear-gradient(135deg,#1e65ff,#061b66);
+    box-shadow: 0 0 50px rgba(30,101,255,.7);
+}
+
+.hero-head {
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    left: 50%;
+    top: -70px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+}
+
+.left .hero-head {
+    background: #222;
+    border: 5px solid #ff3856;
+}
+
+.right .hero-head {
+    background: #111c35;
+    border: 5px solid #3980ff;
+}
+
+.hero-chest {
+    position: absolute;
+    left: 50%;
+    top: 70px;
+    transform: translateX(-50%);
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-shadow: 0 0 20px white;
+}
+
+.left .hero-chest {
+    color: #ffd52e;
+}
+
+.right .hero-chest {
+    color: #fff;
+}
+
+.clash {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 4rem;
+    font-weight: 1000;
+    z-index: 5;
+    color: white;
+    text-shadow:
+        4px 4px 0 #ff1744,
+        -4px -4px 0 #246bff,
+        0 0 40px white;
+    animation: clashPulse 1.2s infinite;
+}
+
+@keyframes clashPulse {
+    0%,100% {
+        transform: translate(-50%,-50%) scale(1) rotate(-3deg);
+    }
+    50% {
+        transform: translate(-50%,-50%) scale(1.25) rotate(3deg);
+    }
+}
+
+.outro {
+    text-align: center;
+    max-width: 700px;
+    color: #b9bedf;
+    line-height: 1.8;
+}
+
+.outro strong {
+    color: #ff4565;
+}
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: #010208;
+    border-top: 1px solid rgba(255,255,255,.1);
+    color: #777b9a;
+}
+
+footer strong {
+    color: #ff4565;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width: 800px) {
+
+    nav {
+        padding: 13px 20px;
+    }
+
+    nav ul {
+        display: none;
+    }
+
+    section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .intro-grid,
+    .profile-wrapper,
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .social-grid,
+    .extra-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-wrapper {
+        max-width: 500px;
+    }
+
+    .hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .battle {
+        height: 350px;
+        transform: scale(.75);
+    }
+}
+
+/* ---------- CUSTOM SCROLLBAR ---------- */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #02030b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#ff1744,#246bff);
+    border-radius: 20px;
+}
+
+/* ---------- MOUSE GLOW ---------- */
+
+.cursor-glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255,23,68,.08), transparent 70%);
+    transform: translate(-50%,-50%);
+    z-index: -1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="space"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ================= NAV ================= -->
+
+<nav>
+    <div class="logo">KRISHU</div>
+
+    <ul>
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#intro">INTRO</a></li>
+        <li><a href="#profile">PROFILE</a></li>
+        <li><a href="#social">SOCIAL</a></li>
+        <li><a href="#news">NEWS</a></li>
+        <li><a href="#outro">OUTRO</a></li>
+    </ul>
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">WELCOME TO MY UNIVERSE</div>
+
+        <h1>
+            KRI<span>SHU</span>
+        </h1>
+
+        <p>
+            Welcome to my digital universe — a place where curiosity,
+            learning, imagination and superhero energy collide.
+            Explore my profile, thoughts, poetry and social world.
+        </p>
+
+        <a href="#profile" class="btn">
+            ENTER THE UNIVERSE
+        </a>
+
+        <a href="#social" class="btn blue">
+            CONNECT
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INTRO ================= -->
+
+<section id="intro">
+
+    <h2 class="section-title">
+        THE <span>INTRODUCTION</span>
+    </h2>
+
+    <div class="intro-grid">
+
+        <div class="glass intro-card">
+
+            <div class="power-symbol">⚡</div>
+
+            <h3>Who Am I?</h3>
+
+            <p>
+                Hey! I'm Krishu. I'm 18 and I enjoy learning new things,
+                discovering ideas and building my own path.
+                This website is my little corner of the internet —
+                a personal universe designed around curiosity,
+                creativity and adventure.
+            </p>
+
+        </div>
+
+
+        <div class="glass intro-card">
+
+            <div class="power-symbol">🌌</div>
+
+            <h3>My Mission</h3>
+
+            <p>
+                Keep learning. Keep improving. Keep exploring.
+                The universe is huge and there is always something
+                new to discover. My mission is simple:
+                become better than yesterday.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROFILE ================= -->
+
+<section id="profile">
+
+    <h2 class="section-title">
+        HERO <span>PROFILE</span>
+    </h2>
+
+    <div class="profile-wrapper">
+
+        <div class="glass profile-card">
+
+            <!-- Cat image intentionally omitted -->
+
+            <div class="avatar">
+                😎
+            </div>
+
+            <h2>KRISHU</h2>
+
+            <div class="role">
+                THE CURIOUS EXPLORER
+            </div>
+
+            <p style="margin-top:20px;color:#aeb4d7;line-height:1.7;">
+                A young learner exploring the infinite possibilities
+                of knowledge, creativity and life.
+            </p>
+
+        </div>
+
+
+        <div class="glass profile-card">
+
+            <h2 style="margin-bottom:30px;">
+                CHARACTER DATA
+            </h2>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <strong>18</strong>
+                    <span>AGE</span>
+                </div>
+
+                <div class="stat">
+                    <strong>MALE</strong>
+                    <span>GENDER</span>
+                </div>
+
+                <div class="stat">
+                    <strong>5'10"</strong>
+                    <span>HEIGHT</span>
+                </div>
+
+                <div class="stat">
+                    <strong>LEARNING</strong>
+                    <span>HOBBY</span>
+                </div>
+
+                <div class="stat">
+                    <strong>∞</strong>
+                    <span>CURIOSITY</span>
+                </div>
+
+                <div class="stat">
+                    <strong>24/7</strong>
+                    <span>EXPLORATION</span>
+                </div>
+
+            </div>
+
+            <div style="
+                margin-top:30px;
+                padding:25px;
+                background:rgba(255,23,68,.06);
+                border-left:3px solid #ff1744;
+                color:#c7cae6;
+                line-height:1.8;
+            ">
+                <strong style="color:#ff4565;">SUPERPOWER:</strong>
+                Turning curiosity into knowledge.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SOCIAL ================= -->
+
+<section id="social">
+
+    <h2 class="section-title">
+        SOCIAL <span>UNIVERSE</span>
+    </h2>
+
+    <div class="social-grid">
+
+        <div class="glass social">
+
+            <div class="social-icon">✈️</div>
+
+            <h3>Telegram</h3>
+
+            <p>
+                Connect with Krishu on Telegram.
+            </p>
+
+            <a
+                href="https://t.me/iwasbroken"
+                target="_blank"
+                rel="noopener"
+                class="btn"
+            >
+                OPEN TELEGRAM
+            </a>
+
+        </div>
+
+
+        <div class="glass social">
+
+            <div class="social-icon">🌐</div>
+
+            <h3>Digital Universe</h3>
+
+            <p>
+                More social links can be added here later.
+            </p>
+
+            <button class="btn blue" onclick="showMessage('More social portals coming soon!')">
+                COMING SOON
+            </button>
+
+        </div>
+
+
+        <div class="glass social">
+
+            <div class="social-icon">🚀</div>
+
+            <h3>Future Projects</h3>
+
+            <p>
+                This section can become your project,
+                gaming, coding or portfolio area.
+            </p>
+
+            <button class="btn" onclick="showMessage('New missions are loading...')">
+                EXPLORE
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- REACTIONS -->
+
+    <div class="glass reactions">
+
+        <h3>HOW DO YOU FEEL ABOUT THIS UNIVERSE?</h3>
+
+        <div class="reaction-buttons">
+
+            <button class="react" onclick="react(this)">
+                ❤️ <span>0</span>
+            </button>
+
+            <button class="react" onclick="react(this)">
+                🔥 <span>0</span>
+            </button>
+
+            <button class="react" onclick="react(this)">
+                ⚡ <span>0</span>
+            </button>
+
+            <button class="react" onclick="react(this)">
+                🚀 <span>0</span>
+            </button>
+
+            <button class="react" onclick="react(this)">
+                😎 <span>0</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NEWS + POETRY ================= -->
+
+<section id="news">
+
+    <h2 class="section-title">
+        <span>NEWS</span> & POETRY
+    </h2>
+
+    <div class="content-grid">
+
+        <!-- NEWS -->
+
+        <div class="glass panel">
+
+            <div class="panel-header">
+                <span>📰</span>
+                <h3>Krishu News</h3>
+            </div>
+
+            <div class="news-item">
+
+                <small>MISSION 01</small>
+
+                <h4>New Journey Begins</h4>
+
+                <p>
+                    Krishu's personal digital universe has officially
+                    entered orbit.
+                </p>
+
+            </div>
+
+
+            <div class="news-item">
+
+                <small>MISSION 02</small>
+
+                <h4>Learning Mode Activated</h4>
+
+                <p>
+                    The next mission is always learning something
+                    new and useful.
+                </p>
+
+            </div>
+
+
+            <div class="news-item">
+
+                <small>MISSION 03</small>
+
+                <h4>More Content Incoming</h4>
+
+                <p>
+                    Projects, thoughts, photographs and new sections
+                    can be added whenever you want.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- POETRY -->
+
+        <div class="glass panel">
+
+            <div class="panel-header">
+                <span>✍️</span>
+                <h3>Poet's Corner</h3>
+            </div>
+
+            <div class="poem">
+
+                In a universe of endless light,<br>
+                I walk through shadows searching for sight.<br>
+                Every question opens a brand-new door,<br>
+                Every lesson makes me want to explore.<br><br>
+
+                I may not know where the journey goes,<br>
+                But every step is another story that grows.<br>
+                The stars are far, yet dreams are near —<br>
+                So I keep moving without fear.
+
+            </div>
+
+            <br>
+
+            <p style="color:#9da3c7;line-height:1.7;">
+                <strong style="color:#ff4565;">
+                    Your poetry can go here.
+                </strong>
+                Edit this section directly in Notepad whenever
+                you want to add new poems.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= EXTRA INFO ================= -->
+
+<section>
+
+    <h2 class="section-title">
+        THE <span>EXTRA FILES</span>
+    </h2>
+
+    <div class="extra-grid">
+
+        <div class="glass extra-card">
+
+            <div class="emoji">🧠</div>
+
+            <h3>Mindset</h3>
+
+            <p>
+                Stay curious. Ask questions. Learn from mistakes.
+                Every experience can become knowledge.
+            </p>
+
+        </div>
+
+
+        <div class="glass extra-card">
+
+            <div class="emoji">🎯</div>
+
+            <h3>Goals</h3>
+
+            <p>
+                Improve skills, explore technology, create cool
+                things and continue becoming a stronger version
+                of myself.
+            </p>
+
+        </div>
+
+
+        <div class="glass extra-card">
+
+            <div class="emoji">🌠</div>
+
+            <h3>Dream</h3>
+
+            <p>
+                Build a future where imagination isn't limited
+                by ordinary boundaries.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= OUTRO / 3D BATTLE ================= -->
+
+<section class="finale" id="outro">
+
+    <h2 class="finale-title">
+        THE <span style="color:#ff1744;">FINAL</span>
+        <span style="color:#246bff;">BATTLE</span>
+    </h2>
+
+    <div class="battle">
+
+        <!-- RED HERO -->
+
+        <div class="hero-side left">
+
+            <div class="hero-head"></div>
+
+            <div class="hero-body">
+
+                <div class="hero-chest">★</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BLUE HERO -->
+
+        <div class="hero-side right">
+
+            <div class="hero-head"></div>
+
+            <div class="hero-body">
+
+                <div class="hero-chest">⚡</div>
+
+            </div>
+
+        </div>
+
+
+        <div class="clash">
+            VS
+        </div>
+
+    </div>
+
+
+    <div class="outro">
+
+        <h2 style="color:white;margin-bottom:20px;">
+            MARVEL <span style="color:#ff1744;">VS</span>
+            DC
+        </h2>
+
+        <p>
+            Two legendary superhero universes collide in this
+            original CSS 3D finale. No external images are required.
+            The red and blue champions represent the eternal clash
+            between two styles of superhero storytelling.
+        </p>
+
+        <br>
+
+        <p>
+            And after the battle...
+            <strong>Krishu's universe continues.</strong>
+        </p>
+
+        <br>
+
+        <a href="#home" class="btn">
+            RETURN TO THE STARS
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 <strong>KRISHU</strong> — Cosmic Personal Universe
+    </p>
+
+    <p style="margin-top:10px;">
+        Built with HTML • CSS • JavaScript • Imagination
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================================================
+   JAVASCRIPT
+   ========================================================= */
+
+
+/* ---------- MOUSE SPACE GLOW ---------- */
+
+const glow = document.getElementById("cursorGlow");
+
+document.addEventListener("mousemove", function(e) {
+
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+
+});
+
+
+/* ---------- REACTION BUTTONS ---------- */
+
+function react(button) {
+
+    let number = button.querySelector("span");
+
+    let count = parseInt(number.innerText);
+
+    count++;
+
+    number.innerText = count;
+
+    button.classList.add("active");
+
+    setTimeout(function() {
+        button.classList.remove("active");
+    }, 500);
+
+}
+
+
+/* ---------- POPUP MESSAGE ---------- */
+
+function showMessage(message) {
+
+    const box = document.createElement("div");
+
+    box.innerText = message;
+
+    box.style.position = "fixed";
+    box.style.left = "50%";
+    box.style.bottom = "30px";
+    box.style.transform = "translateX(-50%)";
+    box.style.padding = "18px 28px";
+    box.style.background = "#ff1744";
+    box.style.color = "white";
+    box.style.borderRadius = "50px";
+    box.style.fontWeight = "bold";
+    box.style.zIndex = "9999";
+    box.style.boxShadow = "0 0 30px rgba(255,23,68,.6)";
+
+    document.body.appendChild(box);
+
+    setTimeout(function() {
+        box.remove();
+    }, 2500);
+
+}
+
+
+/* ---------- 3D CARD TILT ---------- */
+
+document.querySelectorAll(".glass").forEach(card => {
+
+    card.addEventListener("mousemove", function(e) {
+
+        if(window.innerWidth < 800) return;
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX =
+            ((y - centerY) / centerY) * -3;
+
+        const rotateY =
+            ((x - centerX) / centerX) * 3;
+
+        card.style.transform =
+            `perspective(900px)
+             rotateX(${rotateX}deg)
+             rotateY(${rotateY}deg)
+             translateY(-4px)`;
+
+    });
+
+    card.addEventListener("mouseleave", function() {
+
+        card.style.transform = "";
+
+    });
+
+});
+
+
+/* ---------- DYNAMIC YEAR ---------- */
+
+document.querySelector("footer p").innerHTML =
+    "© " + new Date().getFullYear() +
+    " <strong>KRISHU</strong> — Cosmic Personal Universe";
+
+
+/* ---------- CONSOLE MESSAGE ---------- */
+
+console.log(
+    "%c KRISHU COSMIC UNIVERSE ",
+    "background:#ff1744;color:white;font-size:20px;padding:10px;"
+);
+
+console.log(
+    "Welcome, explorer. Keep learning."
+);
+
+</script>
+
+</body>
+</html>
